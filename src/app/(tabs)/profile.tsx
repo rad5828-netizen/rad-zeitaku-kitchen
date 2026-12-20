@@ -17,7 +17,7 @@ export default function Profile() {
     ['🚪', 'Leave profile', logout],
   ];
   return (
-    <Page title="Profile">
+    <Page title="Profile" hero="feast" heroTitle="Xush kelibsiz" heroSub="Welcome to RAD Zeitaku Kitchen">
       <View style={[T.card, T.row, { padding: 16 }]}>
         <View style={{ width: 70, height: 70, borderRadius: 35, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontSize: 32, fontWeight: '800', color: C.lapis }}>{user?.name.charAt(0).toUpperCase()}</Text>

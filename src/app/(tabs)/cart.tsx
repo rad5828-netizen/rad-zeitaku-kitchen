@@ -12,7 +12,7 @@ export default function Cart() {
   const sum = items.reduce((s, m) => s + m.price * cart[m.id], 0);
   const trash = items.length > 0 ? <Pressable onPress={() => Alert.alert('Clear orders?', '', [{ text: 'Cancel' }, { text: 'Clear', style: 'destructive', onPress: clearCart }])}><Text style={{ fontSize: 26 }}>🗑️</Text></Pressable> : null;
   return (
-    <Page title="Your orders" right={trash}>
+    <Page title="Your orders" right={trash} hero="set" heroTitle="Your orders" heroSub="Fresh and hot, just for you">
       {items.length === 0 && (
         <View>
           <Text style={[T.body, { marginBottom: 12 }]}>Your orders are empty. Choose something tasty from the menu.</Text>

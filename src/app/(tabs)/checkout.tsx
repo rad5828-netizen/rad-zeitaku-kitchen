@@ -31,7 +31,7 @@ export default function Checkout() {
   );
   const ready = sum > 0 && (mode === 'Pick-up' || addrId !== undefined);
   return (
-    <Page title={mode} back>
+    <Page title={mode} back hero="set" heroTitle="Fresh from our kitchen" heroSub="Pay when you receive your order">
       <View style={T.wrap}>{(['Delivery', 'Pick-up'] as const).map(x => <Chip key={x} label={x} on={mode === x} onPress={() => setMode(x)} />)}</View>
       {mode === 'Delivery' ? (
         <View>

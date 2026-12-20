@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { dateLabel, isFree, kitchenStart, MENU, nextDays, suggestTime, TABLES, TIMES, total, uzs } from '../../lib/data';
 import { useStore } from '../../lib/store';
 import { Button, C, Chip, Page, Photo, Stepper, T } from '../../lib/ui';
@@ -22,12 +22,11 @@ export default function Book() {
   const ready = table !== undefined && phone.trim().length >= 9;
   const complete = () => {
     if (table === undefined) return;
-    const b = book({ customer: { name: user?.name ?? 'Guest', phone: phone.trim() }, tableNumber: table, date, time, guests, items });
-    Alert.alert('Your table is booked', `Confirmation number: ${b.code}`);
-    router.replace('/bookings');
+    book({ customer: { name: user?.name ?? 'Guest', phone: phone.trim() }, tableNumber: table, date, time, guests, items });
+    router.replace('/confirmed');
   };
   return (
-    <Page title="Book a table" back>
+    <Page title="Book a table" back hero="samsa" heroTitle="Reserve your table" heroSub="Pre-order and the kitchen starts on time">
       <Text style={T.h2}>Date</Text>
       <View style={T.wrap}>{days.map(d => <Chip key={d.key} label={d.label} on={date === d.key} onPress={() => slot(() => setDate(d.key))} />)}</View>
       <Text style={T.h2}>Time</Text>
@@ -42,7 +41,7 @@ export default function Book() {
         const fits = t.seats >= guests;
         const on = table === t.number;
         return (
-          <Pressable key={t.number} disabled={!free || !fits} onPress={() => setTable(t.number)} style={[T.card, T.row, { justifyContent: 'space-between', borderWidth: 2, borderColor: on ? C.gold : C.sand, opacity: free && fits ? 1 : 0.45 }]}>
+          <Pressable key={t.number} disabled={!free || !fits} onPress={() => setTable(t.number)} style={[T.card, T.row, { justifyContent: 'space-between', minHeight: 68, borderWidth: 2, borderColor: on ? C.gold : C.sand, opacity: free && fits ? 1 : 0.45 }]}>
             <Text style={T.h2}>🪑 Table {t.number} · {t.seats} seats</Text>
             <Text style={{ fontSize: 16, color: on ? C.ok : C.muted }}>{on ? '✓ chosen' : !free ? 'taken' : !fits ? 'too small' : 'free'}</Text>
           </Pressable>

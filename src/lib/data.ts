@@ -3,11 +3,13 @@ import { ImageSourcePropType } from 'react-native';
 export const BRAND = 'RAD Zeitaku Kitchen';
 const a = (x: ImageSourcePropType) => x;
 export const IMG = {
-  feast: a(require('../../assets/uz/feast.jpg')), table: a(require('../../assets/uz/table.jpg')), set: a(require('../../assets/uz/extra.jpg')),
-  plovPhoto: a(require('../../assets/uz/plov-photo.jpg')), plov: a(require('../../assets/uz/plov.jpg')), lamb: a(require('../../assets/uz/lamb.jpg')),
-  manti: a(require('../../assets/uz/manti.jpg')), samsa: a(require('../../assets/uz/samsa.jpg')), grill: a(require('../../assets/uz/grill.jpg')),
-  non: a(require('../../assets/uz/non.jpg')), tea: a(require('../../assets/uz/tea.jpg')), tart: a(require('../../assets/uz/tart.jpg')),
-  fruit: a(require('../../assets/uz/fruit.jpg')), salad: a(require('../../assets/uz/salad.jpg')),
+  feast: a(require('../../assets/banners/uzbek-feast.jpg')), set: a(require('../../assets/banners/uzbek-table-set.jpg')),
+  heroPlov: a(require('../../assets/banners/hero-plov.jpg')), heroSamsa: a(require('../../assets/banners/hero-samsa-salads.jpg')),
+  plov: a(require('../../assets/dishes/plov.jpg')), plovBonus: a(require('../../assets/dishes/plov-bonus.jpg')), shashlik: a(require('../../assets/dishes/shashlik.jpg')),
+  lamb: a(require('../../assets/dishes/lamb-with-mushrooms.jpg')), shurpa: a(require('../../assets/dishes/shurpa.jpg')), lagman: a(require('../../assets/dishes/lagman.jpg')),
+  samsa: a(require('../../assets/dishes/samsa.jpg')), manti: a(require('../../assets/dishes/manti.jpg')), non: a(require('../../assets/dishes/non-bread.jpg')),
+  tea: a(require('../../assets/dishes/tea-choy.jpg')), tart: a(require('../../assets/dishes/honey-tart.jpg')), fruit: a(require('../../assets/dishes/baked-fruit.jpg')),
+  achichuk: a(require('../../assets/dishes/achichuk-salad.jpg')), onion: a(require('../../assets/dishes/onion-olive-salad.jpg')), carrot: a(require('../../assets/dishes/carrot-pepper-salad.jpg')),
 };
 
 // Types follow the UML class diagram.
@@ -22,18 +24,26 @@ export type Booking = { id: string; code: string; customer: Customer; tableNumbe
 
 export const CATEGORIES: Category[] = ['Soups', 'Mains', 'Salads', 'Snacks', 'Desserts', 'Drinks'];
 export const MENU: MenuItem[] = [
-  { id: 'plov', name: 'Plov', category: 'Mains', price: 55000, prepMinutes: 60, emoji: '🍚', img: IMG.plovPhoto, description: 'Festive rice with lamb, carrots, chickpeas, quail eggs and horse-meat kazy, cooked in a kazan. It takes an hour, so pre-order it.' },
-  { id: 'shashlik', name: 'Shashlik', category: 'Mains', price: 38000, prepMinutes: 25, emoji: '🍢', img: IMG.grill, description: 'Lamb skewers grilled over coals with baked tomato, pepper and onion.' },
+  { id: 'shurpa', name: 'Shurpa', category: 'Soups', price: 42000, prepMinutes: 40, emoji: '🍲', img: IMG.shurpa, description: 'Rich lamb soup with chickpeas, potatoes, carrots and fresh herbs, served with warm non.' },
+  { id: 'lagman', name: 'Lagman', category: 'Soups', price: 48000, prepMinutes: 30, emoji: '🍜', img: IMG.lagman, description: 'Hand-pulled noodles with vegetables and meat in a rich tomato broth.' },
+  { id: 'plov', name: 'Plov', category: 'Mains', price: 55000, prepMinutes: 60, emoji: '🍚', img: IMG.plov, description: 'Festive rice with lamb, carrots, chickpeas and a quail egg, cooked in a kazan. It takes an hour, so pre-order it.' },
+  { id: 'shashlik', name: 'Shashlik', category: 'Mains', price: 38000, prepMinutes: 25, emoji: '🍢', img: IMG.shashlik, description: 'Skewers grilled over coals with pepper and onion, served with lemon and fresh lettuce.' },
   { id: 'lamb', name: 'Lamb with mushrooms', category: 'Mains', price: 85000, prepMinutes: 45, emoji: '🥘', img: IMG.lamb, description: 'Tender lamb served in a copper pan with forest mushrooms and herbs.' },
-  { id: 'shurpa', name: 'Shurpa', category: 'Soups', price: 42000, prepMinutes: 40, emoji: '🍲', description: 'Rich lamb soup with potatoes, carrots and fresh dill.' },
-  { id: 'lagman', name: 'Lagman', category: 'Soups', price: 48000, prepMinutes: 30, emoji: '🍜', description: 'Hand-pulled noodles with beef and vegetables.' },
-  { id: 'achichuk', name: 'Achichuk', category: 'Salads', price: 18000, prepMinutes: 5, emoji: '🍅', img: IMG.salad, description: 'Thin tomato and onion salad with herbs. Perfect with plov.' },
-  { id: 'samsa', name: 'Samsa', category: 'Snacks', price: 15000, prepMinutes: 20, emoji: '🥐', img: IMG.samsa, description: 'Flaky pastry baked in the tandoor with lamb and onion.' },
-  { id: 'manti', name: 'Manti', category: 'Snacks', price: 42000, prepMinutes: 40, emoji: '🥟', img: IMG.manti, description: 'Golden dumplings with meat and onion.' },
+  { id: 'samsa', name: 'Samsa', category: 'Mains', price: 15000, prepMinutes: 20, emoji: '🥐', img: IMG.samsa, description: 'Flaky pastry baked in the tandoor with lamb and onion, sprinkled with sesame.' },
+  { id: 'manti', name: 'Manti', category: 'Mains', price: 42000, prepMinutes: 40, emoji: '🥟', img: IMG.manti, description: 'Golden dumplings with meat and onion.' },
+  { id: 'achichuk', name: 'Achichuk', category: 'Salads', price: 18000, prepMinutes: 5, emoji: '🍅', img: IMG.achichuk, description: 'Thin tomato and onion salad with fresh herbs. The classic partner of plov.' },
+  { id: 'piyoz', name: 'Onion and olive salad', category: 'Salads', price: 22000, prepMinutes: 8, emoji: '🧅', img: IMG.onion, description: 'Sliced onion, dill, olives and lemon. Light and fresh next to rich plov.' },
+  { id: 'sabzi', name: 'Carrot and pepper salad', category: 'Salads', price: 20000, prepMinutes: 8, emoji: '🥕', img: IMG.carrot, description: 'Spicy carrot and sweet pepper salad with herbs.' },
   { id: 'non', name: 'Non (bread)', category: 'Snacks', price: 8000, prepMinutes: 5, emoji: '🥖', img: IMG.non, description: 'Warm tandoor bread with sesame seeds.' },
+  { id: 'qatlama', name: 'Qatlama', category: 'Snacks', price: 16000, prepMinutes: 15, emoji: '🍞', description: 'Crispy layered flatbread, fried golden and served hot.' },
+  { id: 'qurt', name: 'Qurt', category: 'Snacks', price: 12000, prepMinutes: 2, emoji: '🧀', description: 'Salty dried yogurt balls, a traditional snack to share with tea.' },
+  { id: 'chakchak', name: 'Chak-chak', category: 'Desserts', price: 30000, prepMinutes: 5, emoji: '🍯', description: 'Fried dough strips tied together with warm honey, the festive Uzbek sweet.' },
+  { id: 'halva', name: 'Halva', category: 'Desserts', price: 25000, prepMinutes: 5, emoji: '🍬', description: 'Sweet sesame and nut halva.' },
   { id: 'tart', name: 'Honey tart', category: 'Desserts', price: 28000, prepMinutes: 10, emoji: '🥧', img: IMG.tart, description: 'Sweet tart with berries.' },
   { id: 'fruit', name: 'Baked fruit', category: 'Desserts', price: 32000, prepMinutes: 10, emoji: '🍑', img: IMG.fruit, description: 'Baked fruit with blackberries and syrup.' },
   { id: 'tea', name: 'Choy (tea)', category: 'Drinks', price: 8000, prepMinutes: 5, emoji: '🍵', img: IMG.tea, description: 'A pot of tea served in a painted piala.' },
+  { id: 'sharbat', name: 'Sharbat', category: 'Drinks', price: 15000, prepMinutes: 3, emoji: '🍹', description: 'Cold fruit sharbat, the traditional refreshing Uzbek drink.' },
+  { id: 'kefir', name: 'Kefir', category: 'Drinks', price: 10000, prepMinutes: 2, emoji: '🥛', description: 'Cold kefir, thick and fresh.' },
 ];
 export const dish = (id: string) => MENU.find(m => m.id === id)!;
 
@@ -47,11 +57,13 @@ export const BRANCHES = [
   { id: 'b3', name: 'Mirzo Ulugbek', address: 'Mustaqillik ave 5', x: 0.72, y: 0.62 },
 ];
 export const BONUSES = [
-  { id: 'o1', title: 'Plov Thursdays −15%', text: 'Every Thursday plov is 15% cheaper for guests of level Silver and above. Show the code at the table.', img: IMG.plovPhoto, code: 'PLOV15' },
+  { id: 'o1', title: 'Plov Thursdays −15%', text: 'Every Thursday plov is 15% cheaper for guests of level 2 and above. Show the code at the table.', img: IMG.plovBonus, code: 'PLOV15' },
   { id: 'o2', title: 'Free tea for the family', text: 'Order any 3 dishes in the app and the first pot of choy is on us.', img: IMG.tea, code: 'CHOY3' },
-  { id: 'o3', title: 'Friday banquet night', text: 'Live dutor music and a festive table for 6 or more. Book a table and pre-order the set.', img: IMG.set, code: 'FRI6' },
+  { id: 'o3', title: 'Friday banquet night', text: 'Live dutor music and a festive table for 6 or more. Book a table and pre-order the set.', img: IMG.heroPlov, code: 'FRI6' },
 ];
-export const level = (p: number) => (p >= 2000 ? 'Gold' : p >= 500 ? 'Silver' : 'Bronze');
+const LEVELS = ['Newcomer', 'Bronze', 'Silver', 'Gold'];
+export const levelNo = (p: number) => Math.min(3, Math.floor(p / 500));
+export const level = (p: number) => `${levelNo(p)} · ${LEVELS[levelNo(p)]}`;
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const pad = (n: number) => String(n).padStart(2, '0');

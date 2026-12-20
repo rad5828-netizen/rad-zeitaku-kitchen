@@ -9,7 +9,7 @@ export default function Bookings() {
   const router = useRouter();
   const { bookings, cancel } = useStore();
   return (
-    <Page title="Bookings">
+    <Page title="Bookings" hero="plov" heroTitle="Your tables" heroSub="Book ahead, eat on time">
       {bookings.length === 0 && <Text style={[T.body, { marginBottom: 8 }]}>No bookings yet. Book a table and pre-order your dishes.</Text>}
       {bookings.map(b => (
         <View key={b.id}>
